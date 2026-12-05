@@ -1,4 +1,5 @@
 ﻿using ListaEnlazada_DianaEvelin.Logica;
+using System.Diagnostics;
 
 internal class Program
 {
@@ -12,6 +13,34 @@ internal class Program
         {
             MostrarMenu();
             opcion = LeerEntero("Elige una opcion: ");
+
+            // Muestra el tiempo en minutos, segundos, milisegundos y nanosegundos
+            static void MostrarTiempo(Stopwatch reloj)
+            {
+                double nanosTotales = reloj.ElapsedTicks * (1000000000.0 / Stopwatch.Frequency);
+
+                long total = (long)nanosTotales;
+                long minutos = total / 60000000000;
+                long segundos = (total / 1000000000) % 60;
+                long milisegundos = (total / 1000000) % 1000;
+                long nanosegundos = total % 1000000;
+
+                Console.WriteLine("Tiempo: " + minutos + " min, " + segundos + " s, "
+                    + milisegundos + " ms, " + nanosegundos + " ns");
+                Console.WriteLine("Total en nanosegundos: " + total);
+            }
+
+            static void MostrarSiEsChica()
+            {
+                if (lista.Cantidad <= 100)
+                {
+                    Console.WriteLine(lista);
+                }
+                else
+                {
+                    Console.WriteLine("(Lista de " + lista.Cantidad + " elementos, no se muestra)");
+                }
+            }
 
             try
             {
@@ -87,6 +116,109 @@ internal class Program
                         {
                             MiListaEnlazada primos = lista.ObtenerPrimos();
                             Console.WriteLine(primos);
+                            break;
+                        }
+                    case 9:
+                        {
+                            int valor = LeerEntero("Valor a buscar: ");
+
+                            Stopwatch reloj = Stopwatch.StartNew();
+                            int posicion = lista.BusquedaSecuencial(valor);
+                            reloj.Stop();
+
+                            if (posicion == -1)
+                            {
+                                Console.WriteLine("No encontrado");
+                            }
+                            else
+                            {
+                                Console.WriteLine("Encontrado en la posicion " + posicion);
+                            }
+                            MostrarTiempo(reloj);
+                            break;
+                        }
+                    case 10:
+                        {
+                            int valor = LeerEntero("Valor a buscar: ");
+                            int comparaciones;
+
+                            Stopwatch reloj = Stopwatch.StartNew();
+                            int posicion = lista.BusquedaSecuencialMejorada(valor, out comparaciones);
+                            reloj.Stop();
+
+                            if (posicion == -1)
+                            {
+                                Console.WriteLine("No encontrado");
+                            }
+                            else
+                            {
+                                Console.WriteLine("Encontrado en la posicion " + posicion);
+                            }
+                            Console.WriteLine("Comparaciones: " + comparaciones);
+                            MostrarTiempo(reloj);
+                            break;
+                        }
+                    case 11:
+                        {
+                            int valor = LeerEntero("Valor a buscar: ");
+
+                            Stopwatch reloj = Stopwatch.StartNew();
+                            MiListaEnlazada posiciones = lista.BuscarTodos(valor);
+                            reloj.Stop();
+
+                            if (posiciones.EstaVacia)
+                            {
+                                Console.WriteLine("No encontrado");
+                            }
+                            else
+                            {
+                                Console.WriteLine("Veces encontrado: " + posiciones.Cantidad);
+                                Console.WriteLine("Posiciones:");
+                                Console.WriteLine(posiciones);
+                            }
+                            MostrarTiempo(reloj);
+                            break;
+                        }
+                    case 12:
+                        {
+                            Console.WriteLine("Antes:");
+                            MostrarSiEsChica();
+
+                            Stopwatch reloj = Stopwatch.StartNew();
+                            lista.OrdenamientoBurbuja();
+                            reloj.Stop();
+
+                            Console.WriteLine("Despues:");
+                            MostrarSiEsChica();
+                            MostrarTiempo(reloj);
+                            break;
+                        }
+                    case 13:
+                        {
+                            Console.WriteLine("Antes:");
+                            MostrarSiEsChica();
+
+                            Stopwatch reloj = Stopwatch.StartNew();
+                            lista.OrdenamientoSeleccion();
+                            reloj.Stop();
+
+                            Console.WriteLine("Despues:");
+                            MostrarSiEsChica();
+                            MostrarTiempo(reloj);
+                            break;
+                        }
+                    case 14:
+                        {
+                            Console.WriteLine("Antes:");
+                            MostrarSiEsChica();
+
+                            Stopwatch reloj = Stopwatch.StartNew();
+                            lista.OrdenamientoInsercion();
+                            reloj.Stop();
+
+                            Console.WriteLine("Despues:");
+                            MostrarSiEsChica();
+                            MostrarTiempo(reloj);
                             break;
                         }
                     case 15:
